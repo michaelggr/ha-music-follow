@@ -1,0 +1,133 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Music Follow — Connect to TrackFerry",
+        "description": "Enter the TrackFerry URL and admin password. Speakers will be discovered automatically.",
+        "data": {
+          "tf_url": "TrackFerry URL (e.g. http://192.168.1.10:18561)",
+          "password": "TrackFerry admin password"
+        }
+      },
+      "rooms": {
+        "title": "Select speakers",
+        "description": "Discovered {count} speakers. Select the ones to participate in handoff. Missing a speaker? Enter its device ID(s) below, comma separated.",
+        "data": {
+          "speakers": "Speakers",
+          "manual_speakers": "Manual speaker ID(s) (optional)"
+        }
+      },
+      "room_detail": {
+        "title": "Speaker {index}/{total}: {speaker}",
+        "description": "Bind presence sensor(s) and set the occupied dwell time and the sensor's empty-report delay (seconds).",
+        "data": {
+          "key": "Room key (used by service calls)",
+          "name": "Room name",
+          "presence": "Presence sensor entities (multiple)",
+          "dwell": "Occupied dwell time (seconds)",
+          "empty_delay": "Empty-report delay (seconds, 0 = none)",
+          "slow": "Slow-confirm room (kitchen/bathroom, fewer false triggers)"
+        }
+      },
+      "timing": {
+        "title": "Timing parameters",
+        "description": "Defaults are tuned for sub-minute handoff and single-stream exclusivity.",
+        "data": {
+          "enabled": "Enable automatic handoff",
+          "dry_run": "Dry run (log only, no actual switch)",
+          "interval": "Poll interval (seconds)",
+          "fast_enabled": "Enable fast path (do not wait for source to report empty)",
+          "fast_dwell_default": "Fast path: target occupied dwell (seconds)",
+          "fast_dwell_slow": "Fast path: slow-confirm room dwell (seconds)",
+          "fast_min_src_stay": "Fast path: minimum source occupancy (seconds)",
+          "fast_min_gap": "Fast path: target occupancy must be later than source (seconds)",
+          "fast_max_target_age": "Fast path: maximum target occupancy age (seconds)",
+          "cooldown": "Handoff cooldown (seconds)",
+          "multi_play_grace": "Grace before converging multiple streams (seconds)",
+          "src_min_empty": "Safe path: minimum source empty time (seconds)",
+          "target_window": "Safe path: target occupancy tolerance window (seconds)",
+          "max_target_age": "Safe path: maximum target occupancy age (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to TrackFerry",
+      "invalid_auth": "Invalid admin password",
+      "invalid_url": "URL must start with http:// or https://",
+      "no_speakers": "Select at least one speaker",
+      "invalid_key": "Room key cannot be empty",
+      "duplicate_key": "Duplicate room key",
+      "no_presence": "Select at least one presence sensor entity"
+    },
+    "abort": {
+      "already_configured": "Already configured. Use Configure on the integration to edit."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Music Follow options",
+        "menu_options": {
+          "rooms": "Re-scan / add or remove speakers",
+          "timing": "Adjust timing parameters",
+          "connection": "Change TrackFerry URL or password"
+        }
+      },
+      "connection": {
+        "title": "Connection settings",
+        "data": {
+          "tf_url": "TrackFerry URL",
+          "password": "TrackFerry admin password"
+        }
+      },
+      "rooms": {
+        "title": "Select speakers",
+        "description": "Discovered {count} speakers. Select the ones to participate in handoff.",
+        "data": {
+          "speakers": "Speakers",
+          "manual_speakers": "Manual speaker ID(s) (optional)"
+        }
+      },
+      "room_detail": {
+        "title": "Speaker {index}/{total}: {speaker}",
+        "data": {
+          "key": "Room key",
+          "name": "Room name",
+          "presence": "Presence sensor entities (multiple)",
+          "dwell": "Occupied dwell time (seconds)",
+          "empty_delay": "Empty-report delay (seconds)",
+          "slow": "Slow-confirm room"
+        }
+      },
+      "timing": {
+        "title": "Timing parameters",
+        "description": "Changes are reloaded automatically.",
+        "data": {
+          "enabled": "Enable automatic handoff",
+          "dry_run": "Dry run",
+          "interval": "Poll interval (seconds)",
+          "fast_enabled": "Enable fast path",
+          "fast_dwell_default": "Fast path: target occupied dwell (seconds)",
+          "fast_dwell_slow": "Fast path: slow-confirm room dwell (seconds)",
+          "fast_min_src_stay": "Fast path: minimum source occupancy (seconds)",
+          "fast_min_gap": "Fast path: target later than source (seconds)",
+          "fast_max_target_age": "Fast path: maximum target occupancy age (seconds)",
+          "cooldown": "Handoff cooldown (seconds)",
+          "multi_play_grace": "Multi-stream convergence grace (seconds)",
+          "src_min_empty": "Safe path: minimum source empty time (seconds)",
+          "target_window": "Safe path: target occupancy tolerance window (seconds)",
+          "max_target_age": "Safe path: maximum target occupancy age (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to TrackFerry",
+      "invalid_auth": "Invalid admin password",
+      "invalid_url": "URL must start with http:// or https://",
+      "no_speakers": "Select at least one speaker",
+      "invalid_key": "Room key cannot be empty",
+      "duplicate_key": "Duplicate room key",
+      "no_presence": "Select at least one presence sensor entity"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+enable:
+  name: 启用音乐跟人走
+  description: 允许本集成自动判断并接力（handoff）音乐。
+disable:
+  name: 禁用音乐跟人走
+  description: 暂停自动判断与接力。
+set_dry_run:
+  name: 设置干跑
+  description: dry_run=true 时只判断和记日志，不真正调用 TrackFerry 接力。
+  fields:
+    dry_run:
+      name: 干跑
+      description: 是否只记录不执行
+      selector:
+        boolean: {}
+reset:
+  name: 重置状态
+  description: 清空冷却与待补发的暂停。
+  fields:
+    clear_cooldown:
+      name: 清空冷却
+      selector:
+        boolean: {}
+status:
+  name: 查看状态
+  description: 返回当前各房间有人状态、冷却和最近事件。
+outages:
+  name: 查看音箱掉线档案
+  description: 返回持久化记录的音箱失联/推流失败事件汇总与最近明细。
+scan_speakers:
+  name: 重新扫描音箱
+  description: 返回 TrackFerry 当前扫描到的全部音箱（含音箱 ID、名称、接管模式），便于确认新音箱。
+handoff:
+  name: 手动接力
+  description: 立即把音乐从源房间渡到目标房间（源需正在播放）。房间标识可在 music_follow.status 的 rooms 字段中查看。
+  fields:
+    source:
+      name: 源房间标识
+      required: true
+      example: 主卧
+      selector:
+        text: {}
+    target:
+      name: 目标房间标识
+      required: true
+      example: 次卧
+      selector:
+        text: {}
+    dry_run:
+      name: 干跑
+      description: 只读取不执行
+      selector:
+        boolean: {}

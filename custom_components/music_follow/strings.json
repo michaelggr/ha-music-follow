@@ -1,0 +1,135 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Music Follow — 连接 TrackFerry",
+        "description": "填写 TrackFerry 的地址和管理密码。系统会登录并自动扫描音箱列表。",
+        "data": {
+          "tf_url": "TrackFerry 地址（如 http://<你的TrackFerry地址>:18561）",
+          "password": "TrackFerry 管理密码"
+        }
+      },
+      "rooms": {
+        "title": "选择参与接力的音箱",
+        "description": "已自动扫描到 {count} 台音箱。勾选要参与接力的音箱；若列表里缺少某台，也可在下方手动填写其音箱 ID（逗号分隔）。",
+        "data": {
+          "speakers": "音箱列表",
+          "manual_speakers": "手动添加音箱 ID（可选）"
+        }
+      },
+      "room_detail": {
+        "title": "配置音箱 {index}/{total}：{speaker}",
+        "description": "绑定人在传感器，设置有人稳定时长与传感器无人上报延迟。无人上报延迟用于回推实际离开时间（例如实测 180 秒就填 180）。",
+        "data": {
+          "key": "房间标识（英文或中文，供服务调用使用）",
+          "name": "房间名称",
+          "presence": "人在传感器实体（可多选）",
+          "dwell": "有人稳定时长（秒）",
+          "empty_delay": "传感器无人上报延迟（秒，0 表示无延迟）",
+          "slow": "慢确认房间（厨房/卫生间，减少路过误触发）"
+        }
+      },
+      "timing": {
+        "title": "全局节奏参数",
+        "description": "一般无需修改，默认即可实现 1 分钟内接力与全屋单流独占。",
+        "data": {
+          "enabled": "启用自动接力",
+          "dry_run": "试运行模式（只记录动作，不真的切换）",
+          "interval": "轮询间隔（秒）",
+          "fast_enabled": "启用快路径（不等源房间报无人）",
+          "fast_dwell_default": "快路径：目标有人稳定时长（秒）",
+          "fast_dwell_slow": "快路径：慢确认房间有人稳定时长（秒）",
+          "fast_min_src_stay": "快路径：源房间至少已有人（秒）",
+          "fast_min_gap": "快路径：目标有人须晚于源有人（秒）",
+          "fast_max_target_age": "快路径：目标有人超过多久不算刚走过去（秒）",
+          "cooldown": "接力冷却（秒）",
+          "multi_play_grace": "多路播放多久后自动收敛为一路（秒）",
+          "src_min_empty": "稳妥路径：源房间报无人至少多久（秒）",
+          "target_window": "稳妥路径：目标有人时间容忍窗口（秒）",
+          "max_target_age": "稳妥路径：目标有人最长时间（秒）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接 TrackFerry，请检查地址与网络",
+      "invalid_auth": "管理密码不正确",
+      "invalid_url": "地址必须以 http:// 或 https:// 开头",
+      "no_speakers": "请至少选择一台音箱",
+      "invalid_key": "房间标识不能为空",
+      "duplicate_key": "房间标识重复，请换一个",
+      "no_presence": "请至少选择一个人在传感器实体"
+    },
+    "abort": {
+      "already_configured": "该集成已经配置过，请在集成的「配置」中修改"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Music Follow 配置",
+        "menu_options": {
+          "rooms": "重新扫描 / 增删音箱与房间",
+          "timing": "调整全局节奏参数",
+          "connection": "修改 TrackFerry 地址或密码"
+        }
+      },
+      "connection": {
+        "title": "连接设置",
+        "description": "修改后会重新扫描并验证 TrackFerry 连接。",
+        "data": {
+          "tf_url": "TrackFerry 地址",
+          "password": "TrackFerry 管理密码"
+        }
+      },
+      "rooms": {
+        "title": "选择参与接力的音箱",
+        "description": "已自动扫描到 {count} 台音箱。勾选要参与接力的音箱；若列表里缺少某台，也可在下方手动填写其音箱 ID（逗号分隔）。",
+        "data": {
+          "speakers": "音箱列表",
+          "manual_speakers": "手动添加音箱 ID（可选）"
+        }
+      },
+      "room_detail": {
+        "title": "配置音箱 {index}/{total}：{speaker}",
+        "description": "绑定人在传感器，设置有人稳定时长与传感器无人上报延迟。",
+        "data": {
+          "key": "房间标识",
+          "name": "房间名称",
+          "presence": "人在传感器实体（可多选）",
+          "dwell": "有人稳定时长（秒）",
+          "empty_delay": "传感器无人上报延迟（秒）",
+          "slow": "慢确认房间"
+        }
+      },
+      "timing": {
+        "title": "全局节奏参数",
+        "description": "保存后自动重载并立即生效。",
+        "data": {
+          "enabled": "启用自动接力",
+          "dry_run": "试运行模式",
+          "interval": "轮询间隔（秒）",
+          "fast_enabled": "启用快路径",
+          "fast_dwell_default": "快路径：目标有人稳定时长（秒）",
+          "fast_dwell_slow": "快路径：慢确认房间有人稳定时长（秒）",
+          "fast_min_src_stay": "快路径：源房间至少已有人（秒）",
+          "fast_min_gap": "快路径：目标有人须晚于源有人（秒）",
+          "fast_max_target_age": "快路径：目标有人最长时间（秒）",
+          "cooldown": "接力冷却（秒）",
+          "multi_play_grace": "多路播放收敛延时（秒）",
+          "src_min_empty": "稳妥路径：源房间报无人至少多久（秒）",
+          "target_window": "稳妥路径：目标有人时间容忍窗口（秒）",
+          "max_target_age": "稳妥路径：目标有人最长时间（秒）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接 TrackFerry，请检查地址与网络",
+      "invalid_auth": "管理密码不正确",
+      "invalid_url": "地址必须以 http:// 或 https:// 开头",
+      "no_speakers": "请至少选择一台音箱",
+      "invalid_key": "房间标识不能为空",
+      "duplicate_key": "房间标识重复，请换一个",
+      "no_presence": "请至少选择一个人在传感器实体"
+    }
+  }
+}
