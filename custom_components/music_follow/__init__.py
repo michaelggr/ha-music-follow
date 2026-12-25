@@ -47,12 +47,30 @@ from .outage_monitor import OutageMonitor
 _LOGGER = logging.getLogger(__name__)
 
 DOMAIN = "music_follow"
-VERSION = "2026-12-26-ui-config"
+VERSION = "2026-12-26-sensor-compat"
 TF_URL_DEFAULT = ""
 TF_PASSWORD_DEFAULT = ""
 
-# 传感器/模板 "有人" 的取值（中文传感器是 "有人"，binary_sensor 是 "on"）
-OCC_ON = {"有人", "on"}
+# 传感器的「有人」取值因品牌/接入方式而异，统一用精确白名单判断（不是子串匹配，
+# 避免 unoccupied 被 occupied、no_presence 被 presence 误判成有人）：
+#   米家/小米 Home 中文枚举：有人
+#   binary_sensor（PIR / 毫米波 / FP2 / ESPHome / 模板 / 分组）：on
+#   涂鸦 / 通用英文枚举：occupied / presence / present / detected / motion ...
+#   device_tracker / person：home
+#   input_boolean：on
+_OCC_ON_RAW = {
+    # 英文 / 通用
+    "on", "true", "yes", "1", "home", "occupied", "occupancy", "presence",
+    "present", "detected", "detection", "motion", "moving", "move", "static",
+    "still", "active", "inside", "person", "someone", "occupied_detected",
+    "presence_detected", "micro_motion", "large", "small",
+    # 中文
+    "有人", "有人存在", "检测到有人", "检测到人", "有人活动", "有人在",
+    "存在", "有目标", "有人员", "人员存在", "活动", "静止", "在位", "在家",
+}
+OCC_ON = {s.lower() for s in _OCC_ON_RAW}
+# 传感器 unknown / unavailable：保持原判定，不当作「无人」，避免掉线触发假接力
+OCC_UNKNOWN = {"unknown", "unavailable", "无", "未知", "不可用", "离线"}
 
 # 房间表：key -> 名字 / TrackFerry 的 speaker_id / 判定有人的实体 / 有人需持续多少秒
 ROOMS: dict[str, dict[str, Any]] = {}
@@ -188,17 +206,40 @@ class MusicFollow:
         _LOGGER.warning("music_follow: %s", text)
 
     # ------------------------------------------------------ 人在传感器状态机
-    def _room_occupied(self, cfg: dict[str, Any]) -> bool:
-        for eid in cfg["presence"]:
-            st = self.hass.states.get(eid)
-            if st is not None and st.state in OCC_ON:
-                return True
+    @staticmethod
+    def _state_occupied(state_obj: Any) -> bool | None:
+        """把各类人在传感器的状态规整为 True / False / None（未知/离线）。"""
+        if state_obj is None:
+            return None
+        raw = str(getattr(state_obj, "state", "") or "").strip()
+        if not raw:
+            return None
+        low = raw.lower()
+        if low in OCC_UNKNOWN:
+            return None
+        if low in OCC_ON:
+            return True
+        return False
+
+    def _room_occupied(self, cfg: dict[str, Any]) -> bool | None:
+        """任一实体为有人即有人；全部未知/离线时返回 None（保持上一状态）。"""
+        entities = cfg.get("presence") or []
+        if not entities:
+            return False
+        vals = [self._state_occupied(self.hass.states.get(eid)) for eid in entities]
+        if any(v is True for v in vals):
+            return True
+        if all(v is None for v in vals):
+            return None
         return False
 
     def _update_rooms(self) -> None:
         now = time.monotonic()
         for key, cfg in self.rooms.items():
             cur = self._room_occupied(cfg)
+            if cur is None:
+                # 传感器全部 unavailable/unknown：保留原判定，不误报有人/无人
+                continue
             prev = self._occ[key]
             if prev is None:
                 # 启动时只记当前态，不设时间戳：避免一启动就误判“刚有人/刚无人”

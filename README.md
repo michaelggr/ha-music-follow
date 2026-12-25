@@ -41,8 +41,29 @@ flowchart LR
 1. **Home Assistant**（建议 2024.11+，已在 2026.12 验证）。
 2. **TrackFerry** 已部署并处于运行状态，支持音箱接管（takeover）与交接（handoff）。
 3. HA 中已安装 **TrackFerry 集成**（用于提供 `/api/ha/state` 的 HA Token）。
-4. 每个参与房间至少有一个 **人在传感器** 或 `binary_sensor`（状态为 `有人` / `on` 即视为有人）。
+4. 每个参与房间至少有一个 **人在传感器**（`binary_sensor`、中文/英文枚举 `sensor`、`input_boolean`、`device_tracker`/`person` 均可，详见下方「兼容的人在传感器」）。
 5. 参与接力的音箱在 TrackFerry 里处于 `takeover` 模式（配置流程会自动标出「接管中 / 未接管」）。
+
+---
+
+## 兼容的人在传感器
+
+集成不要求特定品牌，只要 HA 里能拿到「有人 / 无人」状态即可。判断使用**精确白名单**（不会把 `unoccupied` 误判成 `occupied`），常见类型开箱即用：
+
+| 传感器类型 | 典型设备 / 接入方式 | 「有人」时的状态 |
+| --- | --- | --- |
+| `binary_sensor` | 绿米 FP2 / FP1、ESPHome 毫米波、Frigate、PIR、模板或分组 `binary_sensor` | `on` |
+| 中文枚举 `sensor` | 米家 / 小米 Home 的领普、子擎、小米人在传感器 | `有人`（同时识别 `有人存在` `检测到有人` `检测到人` `有人活动` `有人在` `存在` `有目标` `有人员` `人员存在` `活动` `静止` `在位` `在家`） |
+| 英文枚举 `sensor` | 涂鸦 / LocalTuya / 模板传感器 | `occupied` `occupancy` `presence` `present` `detected` `detection` `motion` `moving` `move` `static` `still` `active` `inside` `home` `person` `someone` `true` `yes` `1`（不区分大小写，首尾空格自动忽略） |
+| `input_boolean` | 辅助开关 / 自动化虚拟有人 | `on` |
+| `device_tracker` / `person` | 手机、手表、Wi-Fi 追踪 | `home` |
+
+规则：
+
+- 每个房间可绑定**多个**传感器实体（例如公卫干区 + 湿区），任一为有人即算房间有人；都无人则算无人。
+- 以下状态一律算无人：`off`、`0`、`false`、`no`、`无人`、`空闲`、`unoccupied`、`no_presence`、`absent`、`clear`、`not_home`、`available`、`none` 等其它未列出的取值。
+- 传感器报 `unknown` / `unavailable` / `未知` / `不可用` / `离线` 或实体暂时不存在时：**忽略该实体并保持原判定**；房间内全部实体都不可用时不会翻转有人/无人状态，避免传感器掉线触发假接力。有任一正常实体报无人、且没有实体报有人时，仍算无人。
+- 配置时实体选择器不限 domain，HA 里能选到的实体都可绑定；若你的传感器输出特殊枚举或人数数值（> 0 表示有人），加一个 HA 模板 `binary_sensor` 转成 `on` / `off` 即可，无需改代码。
 
 ---
 
@@ -90,7 +111,7 @@ HA 官方集成商店只包含并入 Home Assistant Core 并经过官方审核�
 | --- | --- |
 | 房间标识 | 供服务调用，如 `主卧`、`zhu_wo` |
 | 房间名称 | 日志里显示的名字 |
-| 人在传感器实体 | 可多选，任一为 `有人` / `on` 即视为有人 |
+| 人在传感器实体 | 可多选，兼容多种传感器（见「兼容的人在传感器」）；任一为有人即算有人 |
 | 有人稳定时长（秒） | 默认卧室/客厅 25、厨房 40、卫浴 60；防止路过误触发 |
 | 传感器无人上报延迟（秒） | **关键**：某些米家人在传感器人走后 3~4 分钟才报无人，填实测延迟可回推实际离开时间；无延迟填 0 |
 | 慢确认房间 | 厨房/卫生间勾选，快路径下用更长的稳定时长 |

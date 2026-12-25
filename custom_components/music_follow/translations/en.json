@@ -19,11 +19,11 @@
       },
       "room_detail": {
         "title": "Speaker {index}/{total}: {speaker}",
-        "description": "Bind presence sensor(s) and set the occupied dwell time and the sensor's empty-report delay (seconds).",
+        "description": "Bind presence sensor(s) and set the occupied dwell time and the sensor's empty-report delay (seconds). Supports binary_sensor (on/off), Chinese/English enum sensors (occupied/presence/detected...), input_boolean, and device_tracker/person (home). Multiple entities per room: any occupied = occupied; unavailable/unknown sensors keep the previous state.",
         "data": {
           "key": "Room key (used by service calls)",
           "name": "Room name",
-          "presence": "Presence sensor entities (multiple)",
+          "presence": "Presence sensor entities (multiple, any supported type)",
           "dwell": "Occupied dwell time (seconds)",
           "empty_delay": "Empty-report delay (seconds, 0 = none)",
           "slow": "Slow-confirm room (kitchen/bathroom, fewer false triggers)"

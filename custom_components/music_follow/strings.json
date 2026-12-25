@@ -19,11 +19,11 @@
       },
       "room_detail": {
         "title": "配置音箱 {index}/{total}：{speaker}",
-        "description": "绑定人在传感器，设置有人稳定时长与传感器无人上报延迟。无人上报延迟用于回推实际离开时间（例如实测 180 秒就填 180）。",
+        "description": "绑定人在传感器，设置有人稳定时长与传感器无人上报延迟。支持多种传感器：binary_sensor（on/off，PIR/毫米波/FP2/ESPHome 等）、中文状态（有人/无人）、英文状态（occupied/presence/detected 等）、input_boolean、device_tracker/person（home）。可多选，任一有人即算有人；传感器离线或未知时保持原判定。无人上报延迟用于回推实际离开时间（例如实测 180 秒就填 180）。",
         "data": {
           "key": "房间标识（英文或中文，供服务调用使用）",
           "name": "房间名称",
-          "presence": "人在传感器实体（可多选）",
+          "presence": "人在传感器实体（可多选，兼容多种传感器）",
           "dwell": "有人稳定时长（秒）",
           "empty_delay": "传感器无人上报延迟（秒，0 表示无延迟）",
           "slow": "慢确认房间（厨房/卫生间，减少路过误触发）"
@@ -91,11 +91,11 @@
       },
       "room_detail": {
         "title": "配置音箱 {index}/{total}：{speaker}",
-        "description": "绑定人在传感器，设置有人稳定时长与传感器无人上报延迟。",
+        "description": "绑定人在传感器，设置有人稳定时长与传感器无人上报延迟。支持多种传感器：binary_sensor（on/off，PIR/毫米波/FP2/ESPHome 等）、中文状态（有人/无人）、英文状态（occupied/presence/detected 等）、input_boolean、device_tracker/person（home）。可多选，任一有人即算有人；传感器离线或未知时保持原判定。",
         "data": {
           "key": "房间标识",
           "name": "房间名称",
-          "presence": "人在传感器实体（可多选）",
+          "presence": "人在传感器实体（可多选，兼容多种传感器）",
           "dwell": "有人稳定时长（秒）",
           "empty_delay": "传感器无人上报延迟（秒）",
           "slow": "慢确认房间"
